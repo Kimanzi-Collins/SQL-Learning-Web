@@ -9,6 +9,23 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const splashTimer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 2200);
+
+    return () => window.clearTimeout(splashTimer);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showSplash ? 'hidden' : '';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showSplash]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,6 +80,63 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
+      <AnimatePresence>
+        {showSplash && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950"
+          >
+            <div className="flex flex-col items-center gap-5">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: -6 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.65, ease: 'easeOut' }}
+                className="relative"
+              >
+                <motion.div
+                  animate={{ scale: [1, 1.05, 1], opacity: [0.45, 0.75, 0.45] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 rounded-full bg-blue-600/30 blur-2xl"
+                />
+                <svg
+                  viewBox="0 0 200 180"
+                  className="relative w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_0_18px_rgba(239,68,68,0.55)]"
+                  aria-label="Superman style loading icon"
+                  role="img"
+                >
+                  <polygon
+                    points="100,8 188,58 155,168 45,168 12,58"
+                    fill="#c1121f"
+                    stroke="#facc15"
+                    strokeWidth="10"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M56 56 H144 L136 76 H90 C82 76 79 81 84 85 L119 110 C133 119 130 140 112 140 H54 L62 120 H107 C115 120 118 115 112 111 L77 86 C62 75 68 56 88 56 Z"
+                    fill="#facc15"
+                  />
+                  <path
+                    d="M88 86 H126 L120 98 H94 C88 98 86 100 88 103 L100 112 H74 L66 100 Z"
+                    fill="#c1121f"
+                  />
+                </svg>
+              </motion.div>
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+                className="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-gray-300"
+              >
+                Made by Collins Mwandikwa........
+              </motion.p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl" />
